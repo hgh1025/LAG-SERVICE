@@ -1,0 +1,46 @@
+service:
+  name: faq-bot
+
+source:
+  type: csv
+  path: faq-bot/data/FAQ.csv
+  encoding: utf-8-sig
+  metadata_columns: [FaqId, Category, Service]
+  content_columns: [Subject, Faq]
+
+chunking:
+  tokenizer: BAAI/bge-m3
+  chunk_size: 100
+  chunk_overlap: 50
+
+embedding:
+  model: BAAI/bge-m3
+
+vectordb:
+  collection_name: faq_collection
+  persist_directory: faq-bot/chroma_db
+
+retrieval:
+  k: 5
+  weights: [0.5, 0.5]
+  reranker_model: BAAI/bge-reranker-v2-m3
+  top_n: 3
+
+llm:
+  model: gpt-4.1-mini
+  temperature: 0.3
+  top_p: 0.9
+
+prompt:
+  system: |
+    당신은 FAQ 답변 전문가입니다.
+    아래 제공된 문서를 근거로 질문에 답변하세요.
+
+    답변 마지막에는 "고객센터 1600-6038로 연락바랍니다."라고 답변하세요.
+
+    [문서]
+    {context}
+
+ui:
+  title: FAQ 답변 챗봇
+  description: FAQ를 기반으로 답변합니다. 대화 맥락을 기억합니다.

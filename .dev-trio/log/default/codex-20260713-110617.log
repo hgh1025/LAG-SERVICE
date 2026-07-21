@@ -1,0 +1,14 @@
+=== ask-codex.sh @ 20260713-110617 ===
+=== FOCUS ===
+Review the full working-tree state in this repo (see role instructions for the inspection checklist — start with `git status --short`, then cover both tracked diffs AND untracked files).
+=== RESPONSE ===
+error: unexpected argument '--skip-git-repo-check' found
+
+  tip: to pass '--skip-git-repo-check' as a value, use '-- --skip-git-repo-check'
+
+Usage: codex [OPTIONS] [PROMPT]
+       codex [OPTIONS] <COMMAND> [ARGS]
+
+For more information, try '--help'.
+
+=== END (rc=2) ===

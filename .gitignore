@@ -11,3 +11,8 @@ wheels/
 
 # Environment variables
 .env
+
+# RAG 서비스
+logs/*.log
+chroma_db/
+**/chroma_db/
